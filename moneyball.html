@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moneyball for Sports Betting — Gavish Jindal</title>
+  <meta name="description" content="Moneyball for Sports Betting: My Experiment with Data and Odds — Gavish Jindal" />
+  <link rel="stylesheet" href="minimal.css" />
+</head>
+<body>
+  <main class="page">
+    <p class="home-link"><a href="experience.html">← Experience</a></p>
+
+    <h1>Moneyball for Sports Betting: My Experiment with Data and Odds</h1>
+    <p class="meta">Jul 1, 2025</p>
+
+<p><a href="https://github.com/Gavishj/Moneyball">GitHub repo</a> • <a href="http://www.money-ball.in">Live demo</a></p>
+<hr />
+<p><strong>Moneyball</strong>; the story isn’t just about baseball, it’s about looking at the game in a completely new way, breaking tradition with numbers and logic. I had probably watched the movie ten times until I actually thought: what if I tried a similar approach, but in something I follow closely — sports betting? Instead of going with gut feelings or popular picks, I wanted to see what happens when you let data and calculation guide the choices. That idea is what sparked this project.</p>
+<hr />
+<p>It first started with a simple Google Sheet that worked on a function based on <strong>Kelly’s Criterion</strong>.<br />
+In short, the Kelly Criterion is a formula that helps decide how much money to bet (or invest) so that your wealth grows as much as possible over the long run. The whole concept of this sheet was to play along the <strong>edge</strong> on sports betting — higher the edge, higher the betting amount.
+Here’s how the edge was calculated in my original Google Sheet:</p>
+<p><img alt="Google Sheet calculating edges" src="posts/moneyball-sheet.png" /></p>
+<p>Every betting site offers you a return if your bet wins.<br />
+Take a simple example: if Liverpool win and the site offers you <strong>1.5×</strong> your money, that’s the <strong>actual odds</strong>. But in my view, the “fair” return should really be around <strong>1.3×</strong> — that’s what I call the <strong>implied odds</strong>. The difference between the two is the <strong>edge</strong>.  </p>
+<p>In this case:<br />
+<code>1.5 – 1.3 = 0.2</code>.  </p>
+<p>That edge is what makes the bet worth considering. From there, the Kelly Criterion takes over — it looks at my total balance and allocates more money to bets with a bigger edge, and less to those with a smaller one.</p>
+<blockquote>
+<p><strong>Actual Odds:</strong> 1.5 × return if Liverpool win<br />
+<strong>Implied Odds:</strong> 1.3 (what I think is fair)<br />
+→ <strong>Edge = 0.2</strong></p>
+</blockquote>
+<hr />
+<p>If you’ve understood what I’ve done, there is only one major question that comes to mind: <em>how does one even get the implied odds right?</em> Because the implied odds are the key to this.<br />
+So there were multiple approaches to this. Implied odds were actually calculated by taking an average of multiple implied odds from different sources such as:</p>
+<ul>
+<li>my own odds — how much I think one should get,  </li>
+<li>sites like Unabated, OddsJam, SpankOdds,  </li>
+<li>looking at multiple betting sites and then taking the minimum true odds (for example, if Bet365 offered 1.3 return on Liverpool win but Stake gave 1.5, then 1.3 became a variable for implied odds).  </li>
+</ul>
+<p>So the implied odds would be:<br />
+my own odds + odds from Unabated/OddsJam/SpankOdds + lowest site odds) ÷ N</p>
+<hr />
+<p>As time passed, working on a Google Sheet became very tedious for me and I had to shift to something more convenient — something like a calculator or a UI.<br />
+So I turned it into a <strong>small web app backed by Firebase</strong>. Every day starts by snapshotting a <strong>Daily Start Balance (DSB)</strong>. Bets are stored under that date with metrics such as actual odds, implied odds, and edge.<br />
+When I shifted to a web app, the betting dashboard looked like this:</p>
+<p><img alt="Web app dashboard" src="posts/moneyball-app.png" />
+<img alt="Web app dashboard" src="posts/moneyball-app2.png" /></p>
+<p>Similar to the sheet, the app allocates the day’s pot across all bets proportional to their edge (if total edge is zero, it even-splits). When I flip a bet to Win/Loss, the app calculates payout, updates profit, and adjusts balance atomically in the database, then re-renders the table and stats. There’s also a daily summary view that pulls from the same data to show wins, losses, and P&amp;L per date.</p>
+<p>And here’s a snapshot of the daily summary page:</p>
+<p><img alt="Daily summary of bets" src="posts/moneyball-summary-M1W9asdaFhw.png" /></p>
+<hr />
+<h2>What the web app did beyond the sheet</h2>
+<ul>
+<li><strong>Real database, not cells</strong>  </li>
+<li><strong>Automatic day tracking (DSB)</strong>  </li>
+<li><strong>Edge-based bankroll allocation</strong> (per date, across multiple bets)  </li>
+<li><strong>Live P&amp;L + balance integrity</strong>  </li>
+<li><strong>Batch input + re-calc</strong>  </li>
+<li><strong>Full CRUD with UI</strong>  </li>
+<li><strong>Daily summaries page</strong></li>
+</ul>
+<hr />
+<h2>So… why did it remain an experiment?</h2>
+<p>Now, you might ask: if this was so efficient, why did it become an experiment and not an actual money-making source?  </p>
+<p>The thing I realised after I stopped doing it was (obviously) — if a college student can crack the secret behind betting and get an average of 10% return weekly, then the whole sports betting industry would fall. Sports betting is volatile, variable and often unpredictable — more unpredictable than I thought.</p>
+<p>To put it in perspective, I usually used to win over <strong>75% of my bets on a good day</strong>, and I had more good days than bad ones. But because of how the strategy worked, a 75% win ratio might result in a 25% profit on investment.  </p>
+<p>The problem was <strong>volatility</strong>: every 7–8 days there’d be a “black swan” day where I’d lose over 75% of my bets, and that single day would wipe the gains of the previous week.  </p>
+<p>After countless adjustments to the formula and altering approaches, I couldn’t escape the cycle and eventually paused the experiment. I’m sure there is a way to be profitable with a Moneyball approach, but I’m not ready to explore it yet.  </p>
+<p>What started as something fun ended up being too time-consuming and loss-making (if not just breaking even) for the effort.</p>
+<hr />
+<h2>What I’m taking forward</h2>
+<ul>
+<li>Was it fun? <strong>Absolutely.</strong>  </li>
+<li>Did I learn more than I expected? <strong>Definitely.</strong>  </li>
+</ul>
+<p>In the end, my “Moneyball for betting” experiment didn’t turn into a money-making machine — but it did give me something even more valuable: <strong>a lesson in how powerful data can be when you challenge tradition and trust the numbers.</strong></p>
+<p>That’s exactly what drew me to <em>Moneyball</em> in the first place, and it’s what I’ll carry into future projects.  </p>
+<p>The story isn’t really about winning every bet — it’s about betting on ideas.<br />
+And for me, that’s already a win.</p>
+  </main>
+</body>
+</html>
