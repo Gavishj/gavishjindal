@@ -580,3 +580,104 @@ body.prak-theme {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* 13px body everywhere; homepage fits one laptop view */
+body.prak-home,
+body.prak-theme {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.prak-home .prak-page {
+  padding: 40px 24px 32px;
+}
+
+.prak-head {
+  margin-bottom: 32px;
+}
+
+.prak-head h1,
+.prak-theme .prak-name {
+  font-size: 16px;
+}
+
+.prak-home p {
+  margin: 0 0 16px;
+}
+
+.prak-contacts {
+  padding: 16px 24px 24px;
+}
+
+.prak-contacts a {
+  font-size: 12px;
+}
+
+.prak-theme .page,
+.prak-theme .page.wide {
+  padding-top: 40px;
+  padding-bottom: 32px;
+}
+
+.prak-theme .prak-head {
+  margin-bottom: 32px;
+}
+
+.prak-theme h1,
+.prak-theme .page.wide h1 {
+  font-size: 20px;
+  margin: 0 0 20px;
+}
+
+.prak-theme h2 {
+  font-size: 11px;
+}
+
+.prak-theme .entry-head h3 {
+  font-size: 15px;
+}
+
+.prak-theme .meta,
+.prak-theme .entry-head .meta {
+  font-size: 12px;
+}
+
+.prak-theme .home-link {
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+@media (max-width: 640px) {
+  body.prak-home,
+  body.prak-theme {
+    font-size: 13px;
+  }
+
+  .prak-home .prak-page,
+  .prak-theme .page,
+  .prak-theme .page.wide {
+    padding-top: 32px;
+    padding-bottom: 28px;
+  }
+
+  .prak-head,
+  .prak-theme .prak-head {
+    margin-bottom: 28px;
+  }
+
+  .prak-contacts {
+    padding: 14px 20px 20px;
+  }
+
+  .prak-theme h1 {
+    font-size: 19px;
+  }
+
+  .prak-theme .page.wide h1 {
+    font-size: 20px;
+  }
+
+  .prak-theme .entry-head h3 {
+    font-size: 15px;
+  }
+}
