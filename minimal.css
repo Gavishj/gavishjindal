@@ -277,8 +277,8 @@ body.prak-home {
   color-scheme: light;
   background: #faf8f3;
   color: #1a1a18;
-  font-size: 18px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.55;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -287,21 +287,21 @@ body.prak-home {
 .prak-home .prak-page {
   flex: 1;
   width: 100%;
-  max-width: 680px;
+  max-width: 640px;
   margin: 0 auto;
-  padding: 64px 24px 80px;
+  padding: 56px 24px 64px;
 }
 
 .prak-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 64px;
+  margin-bottom: 48px;
 }
 
 .prak-head h1 {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.01em;
   margin: 0;
@@ -318,7 +318,7 @@ body.prak-home {
 }
 
 .prak-home p {
-  margin: 0 0 28px;
+  margin: 0 0 20px;
 }
 
 .prak-home a {
@@ -332,9 +332,9 @@ body.prak-home {
 }
 
 .prak-contacts {
-  max-width: 680px;
+  max-width: 640px;
   margin: 0 auto;
-  padding: 28px 24px 44px;
+  padding: 22px 24px 36px;
   display: flex;
   flex-wrap: wrap;
   gap: 14px 30px;
@@ -342,7 +342,7 @@ body.prak-home {
 
 .prak-contacts a {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 15px;
+  font-size: 13px;
   color: #6f6a61;
   text-decoration: none;
 }
@@ -355,19 +355,228 @@ body.prak-home {
 
 @media (max-width: 640px) {
   body.prak-home {
-    font-size: 17px;
+    font-size: 15px;
   }
 
   .prak-home .prak-page {
-    padding: 44px 20px 64px;
+    padding: 40px 20px 52px;
   }
 
   .prak-head {
-    margin-bottom: 44px;
+    margin-bottom: 36px;
   }
 
   .prak-contacts {
-    padding: 24px 20px 36px;
+    padding: 20px 20px 30px;
     gap: 12px 22px;
   }
+}
+
+/* Experience + Moneyball: replicate homepage (cream, mono headings) */
+body.prak-theme {
+  color-scheme: light;
+  --bg: #faf8f3;
+  --bg-elev: #fffdf8;
+  --text: #1a1a18;
+  --muted: #6f6a61;
+  --link: #1a1a18;
+  --card: #fffdf8;
+  --border: #e2ddd1;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.prak-theme main {
+  flex: 1;
+  width: 100%;
+}
+
+.prak-theme .page {
+  max-width: 640px;
+  padding: 56px 24px 64px;
+}
+
+.prak-theme .page.wide {
+  max-width: 720px;
+  padding: 56px 20px 64px;
+}
+
+.prak-theme .prak-head {
+  margin-bottom: 44px;
+}
+
+.prak-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.prak-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prak-theme h1 {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin: 0 0 24px;
+}
+
+.prak-theme .page.wide h1 {
+  font-size: 26px;
+}
+
+.prak-theme h2 {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prak-theme a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prak-theme .card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.prak-theme .entry-head h3 {
+  font-size: 17px;
+}
+
+.prak-theme .meta {
+  color: var(--muted);
+}
+
+.prak-theme blockquote {
+  border-left-color: #d8d2c4;
+  color: #44403a;
+}
+
+.prak-theme code {
+  background: #f1ece1;
+  border-color: var(--border);
+}
+
+.prak-theme img {
+  border-color: var(--border);
+}
+
+.prak-theme .prak-footer.wide .prak-contacts {
+  max-width: 720px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (max-width: 640px) {
+  body.prak-theme {
+    font-size: 15px;
+  }
+
+  .prak-theme .page {
+    padding: 40px 20px 52px;
+  }
+
+  .prak-theme .page.wide {
+    padding: 40px 16px 52px;
+  }
+
+  .prak-theme .prak-head {
+    margin-bottom: 36px;
+  }
+
+  .prak-theme h1 {
+    font-size: 21px;
+  }
+
+  .prak-theme .page.wide h1 {
+    font-size: 23px;
+  }
+
+  .prak-theme .prak-footer.wide .prak-contacts {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Slimmer blocks/spacing to match homepage proportions */
+.prak-theme .card {
+  padding: 18px 20px;
+  margin: 0 0 12px;
+}
+
+.prak-theme .card > h2 {
+  margin: 0 0 14px;
+}
+
+.prak-theme .entry + .entry {
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+.prak-theme .entry-head {
+  margin-bottom: 4px;
+}
+
+.prak-theme .entry-head .meta {
+  font-size: 13px;
+}
+
+.prak-theme p {
+  margin: 0 0 14px;
+}
+
+.prak-theme h2 {
+  margin: 36px 0 6px;
+}
+
+.prak-theme .home-link {
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+
+.prak-theme hr {
+  margin: 24px 0;
+}
+
+@media (max-width: 640px) {
+  .prak-theme .card {
+    padding: 16px;
+  }
+
+  .prak-theme .entry-head h3 {
+    font-size: 16px;
+  }
+}
+
+.prak-theme .prak-name {
+  text-decoration: none;
+}
+
+.prak-theme .prak-contacts a {
+  text-decoration: none;
+}
+
+.prak-theme .prak-contacts a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
